@@ -1,5 +1,5 @@
 module imem #(
-    parameter DEPTH   = 1024,                 // number of 32-bit words
+    parameter DEPTH   = 1024,
     parameter HEXFILE = "sw/prog.hex"
 )(
     input  wire [31:0] addr,
@@ -11,9 +11,9 @@ module imem #(
     integer i;
 
     initial begin
-        for (i = 0; i < DEPTH; i = i + 1) mem[i] = 32'h00000013;   // fill with NOPs (addi x0,x0,0)
-        $readmemh(HEXFILE, mem);
+        for (i = 0; i < DEPTH; i = i + 1) mem[i] = 32'h00000013;
+        if (HEXFILE != "") $readmemh(HEXFILE, mem);
     end
 
-    assign instr = mem[addr[AW+1:2]];         // word-aligned read
+    assign instr = mem[addr[AW+1:2]];
 endmodule
